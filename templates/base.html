@@ -1,13 +1,18 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Магазин смартфонів</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
     <header><h1>Смартфончик</h1> <nav><ul>
-            <li><a href="#">Головна</a></li>
+            <li><a href="{% url 'home' %}">Головна</a></li>
             <li><a href="#">Каталог</a></li>
             <li><a href="#">Наші магазини</a></li>
             <li><a href="#">Акції</a></li>
@@ -16,42 +21,21 @@
         </nav>
     </header>
     <main>
-        <section class="banner"><h2>Новорічна знижка!</h2>
-        <p>
-            Лови новорічну знижку 50% на всі смартфони!
-        </p>
-        </section>
-        <section>
-            <h2>Наші товари</h2>
-            <div class="smartphones">
-                    <article class="product-card"><img src="#" alt="Смартфон1">
-                        <h3>Модель</h3>
-                        <span>1$</span>
-                    </article>
-                    <article class="product-card"><img src="#" alt="Смартфон1">
-                        <h3>Модель</h3>
-                        <span>1$</span>
-                    </article>
-                    <article class="product-card"><img src="#" alt="Смартфон1">
-                        <h3>Модель</h3>
-                        <span>1$</span>
-                    </article>
-                    <article class="product-card"><img src="#" alt="Смартфон1">
-                        <h3>Модель</h3>
-                        <span>1$</span>
-                    </article>
-            </div>
-        </section>
+        {% block content %}{% endblock %}
     </main>
     <footer>
+    <div.socials>
     <p>Наші соцмережі:</p>
     <ul><li>Instagram: smartfonchik_shop</li>
         <li>Telegram:smartfonchik_shop</li>
         <li>TikTok:smartfonchik_shop</li>
         <li>Номер телефону:+380111111111</li></ul>
+    </div.socials>
+    <div.about>
     <p><a href="#">Про нас</a></p>
     <p><a href="#">Вакансії</a></p>
     <p><a href="#">Наші співробітники</a></p>
+    </div.about>
     </footer>
 </body>
 </html>

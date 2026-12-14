@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+    <h2>Наші знижки</h2>
+    <div class="salebanner">
+        <img src="{%static '/img/sales/newyearsale.jpeg'%}" alt="Новорічна акція">
+    </div>
+            <h2>Наші товари</h2>
+            <div class="smartphones">
+                {% for phone in phones %}
+                    <article class="product-card"><img src="{% static phone.img_url %}" alt="{{ phone.model}}">
+                        <h3>{{ phone.model }}</h3>
+                        <span>{{ phone.price }} ₴</span>
+                    </article>
+                {% endfor %}
+            </div>
+        </section>
+{% endblock %}
