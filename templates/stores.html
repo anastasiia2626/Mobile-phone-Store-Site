@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+    <h2>Наші магазини</h2>
+    <form method="get" class="city_filter">
+    {% for c in cities %}
+       <label class="city-btn">
+      <input type="checkbox"
+             name="city"
+             value="{{ c }}"
+             {% if c in selected %}checked{% endif %}
+             onchange="this.form.submit()">
+      <span>{{ c }}</span>
+    </label> 
+    {% endfor %}
+    </form>
+    {% for store in stores %}
+    <div class="store-card">
+        <img src="{% static store.img_url %}" alt="Магазин">
+        <h3>м. {{ store.city }} вул. {{ store.street }}, {{ store.house_number }}</h3>
+        <button class="btn-map" onclick="alert('Карта буде доступна пізніше')">
+            Переглянути на карті
+        </button>
+    </div>
+    {% endfor %}
+{% endblock %}

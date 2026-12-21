@@ -4,21 +4,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Магазин смартфонів</title>
+    <title>Snake - Магазин смартфонів</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="icon" type="image/png" href="{% static 'img/logo/favicon.png' %}">
 </head>
 <body>
-    <header><h1>Смартфончик</h1> <nav><ul>
+    <header>
+    <a href="/" class="logo"><img src="{% static 'img/logo/snake.png' %}" alt="Смартфончик"></a>
+    <nav>
+        <ul>
             <li><a href="{% url 'home' %}">Головна</a></li>
             <li><a href="#">Каталог</a></li>
-            <li><a href="#">Наші магазини</a></li>
+            <li><a href="{% url 'stores' %}">Наші магазини</a></li>
             <li><a href="#">Акції</a></li>
             <li><a href="#">Акаунт</a></li>
-            </ul>
-        </nav>
+        </ul>
+    </nav>
     </header>
     <main>
         {% block content %}{% endblock %}
@@ -26,9 +30,9 @@
     <footer>
     <div.socials>
     <p>Наші соцмережі:</p>
-    <ul><li>Instagram: smartfonchik_shop</li>
-        <li>Telegram:smartfonchik_shop</li>
-        <li>TikTok:smartfonchik_shop</li>
+    <ul><li>Instagram: snakeua_shop</li>
+        <li>Telegram:snakeua_shop</li>
+        <li>TikTok:snakeua_shop</li>
         <li>Номер телефону:+380111111111</li></ul>
     </div.socials>
     <div.about>

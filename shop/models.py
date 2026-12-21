@@ -93,7 +93,7 @@ class Store(models.Model):
     city = models.CharField(db_column='City', max_length=25)  # Field name made lowercase.
     open_time = models.TimeField(blank=True, null=True)
     close_time = models.TimeField(blank=True, null=True)
-
+    img_url = models.CharField(max_length=255, blank=True, null=True)
     class Meta:
         managed = False
         db_table = 'store'
