@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<h1>Каталог</h1>
+<!-- <h4 class="pricet">Ціна</h4> -->
+<div class="price-sort">
+<button type="button"
+    onclick="document.getElementById('filters').classList.add('open')"><img src="{% static 'img/system/filter.svg' %}" alt="Фільтр">Фільтри</button>
+  <select name="sort" form="filters" onchange="this.form.submit()">
+    <option value="asc" {% if sort == 'asc' %}selected{% endif %}>Від найменшої до найбільшої</option>
+    <option value="desc" {% if sort == 'desc' %}selected{% endif %}>Від найбільшої до найменшої</option>
+  </select>
+</div>
+<form id="filters" class="filter-panel" method="get">
+  <button type="button" class="close" onclick="this.form.classList.remove('open')">X</button>
+  <h3 class="filter-text">Фільтри</h3>
+  <h3>Ціна, ₴</h3>
+  <div class="price-filter">
+  <input type="number" name="min" placeholder="Від" value="{{ request.GET.min }}">
+  <p>-</p>
+  <input type="number" name="max" placeholder="До" value="{{ request.GET.max }}">
+  </div>
+  <h3>Колір</h3>
+  <div class="checkbox-filters">
+  {% for c in colors %}
+    <label><input type="checkbox" name="color" value="{{ c }}"
+      {% if c in selected_colors %}checked{% endif %}> {{ c }}</label>
+  {% endfor %}
+  </div>
+  <h3>Бренд</h3>
+  <div class="checkbox-filters">
+  {% for b in brands %}
+    <label><input type="checkbox" name="brand" value="{{ b.pk }}"
+      {% if b.pk|stringformat:"s" in selected_brands %}checked{% endif %}> {{ b.brand_name }}</label>
+  {% endfor %}
+  </div>
+  <h3>Оперативна пам'ять</h3>
+  <div class="checkbox-filters">
+  {% for r in ram %}
+    <label><input type="checkbox" name="ram" value="{{ r }}"
+      {% if r in selected_ram %}checked{% endif %}> {{ r }} Гб</label>
+  {% endfor %}
+  </div>
+  <h3>Вбудована пам'ять</h3>
+  <div class="checkbox-filters">
+  {% for st in storage %}
+    <label><input type="checkbox" name="storage" value="{{ st }}"
+      {% if st in selected_storage %}checked{% endif %}> {{ st }} Гб</label>
+  {% endfor %}
+  </div>
+  <button class="submit-btn" type="submit">Застосувати</button>
+  <a href="{% url 'catalog' %}">Скинути</a>
+</form>
+{% if page.paginator.count %}
+  <div class="catalog-grid">
+    {% for phone in page %}
+      <div class="product-card">
+        <img src="{% static phone.img_url %}" alt="{{ phone.model}}">
+        <h3>{{ phone.model }}</h3>
+        <span>{{ phone.price }} ₴</span>
+      </div>
+    {% endfor %}
+  </div>
+<div class="pagination">
+  {% for n in page.paginator.page_range %}
+    <a href="?{{ query }}&page={{ n }}" {% if n == page.number %}class="active"{% endif %}>{{ n }}</a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="not-found">
+  <img src="{% static 'img/system/notfound.svg' %}">
+  <h2>Ех! Таких телефонів у нас поки немає. Може, спробуємо інші фільтри?</h2>
+</div>
+{% endif %}
+{% endblock %}

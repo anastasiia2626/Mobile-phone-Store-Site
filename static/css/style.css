@@ -3,6 +3,7 @@
     --accent-color: #000000;
     --text-color: #ffffff;
     --accent-color2: #FFF47E;
+    --not-accent:#D9D9D9;
 }
 * {
     box-sizing: border-box;
@@ -38,6 +39,24 @@ nav ul {
     margin: 0;
     padding: 0;
 }
+
+.socials ul {
+  list-style: none;
+  padding: 0;
+}
+
+.socials li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.socials img{
+    width: 19px;
+    height: 19px;
+}
+
 
 nav a {
     color: var(--text-color);
@@ -185,3 +204,258 @@ p a:hover {
     border-radius: 36px;
     padding: 10px;
 }
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 180px);
+  gap: 72px 84px;
+  justify-content: center;
+  margin-top: 104px;
+  margin-bottom: 95px;
+}
+
+.pagination{
+    display: flex;
+    justify-content: center;
+    gap: 17px;
+}
+
+.pagination a{
+    width: 47px;
+    height:47px;
+    border-radius: 50%;
+    background: var(--main-color);
+    color: var(--accent-color2);
+    font-weight: bold;
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    text-decoration: none;
+    font-size: 40px;
+}
+
+.pagination a.active{
+    background: var(--accent-color2);
+    color: var(--main-color);
+}
+
+.price-sort option{
+    background: var(--main-color);
+    color: var(--accent-color2);
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.price-sort form{
+    cursor: pointer;
+}
+
+.price-sort select{
+    background: var(--main-color);
+    color: var(--accent-color2);
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 20px;
+    border-radius: 36px;
+    padding-top: 6px;
+    padding-right: 34px;
+    padding-bottom: 6px;
+    padding-left: 12px;
+    border:none;
+    margin-top: 39px;
+    cursor: pointer;
+}
+
+.price-sort{
+    display:flex;
+    gap:24px;
+    margin-top: 39px;
+}
+
+.price-sort button{
+    background: var(--main-color);
+    color: var(--accent-color2);
+    align-items: center;
+    white-space: nowrap;
+    gap: 6px;
+    border:none;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 20px;
+    border-radius: 36px;
+    padding: 10px;
+    padding-top: 6px;
+    padding-right: 8px;
+    padding-bottom: 8px;
+    margin-top: 39px;
+    display: flex;
+}
+
+.price-sort img{
+    margin-right: 6px;
+}
+
+.filter-panel{
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    background-color: #ffffff;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    top: 60px;
+    left: 0;
+    width: 518px;
+    bottom: 0;
+    overflow-y: auto;
+    box-sizing: border-box;
+    z-index:0;
+}
+
+.filter-panel.open {
+    transform: translateX(0);
+    box-shadow:0 0 0 100vmax rgba(10, 186, 181, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.filter-panel div{
+    margin-left: 37px;
+}
+
+.filter-panel h3{
+    margin-left: 37px;
+}
+
+.filter-panel .filter-text{
+    color:var(--main-color);
+    font-family: inherit;
+}
+
+.filter-panel .close {
+    background-color: #ffffff;
+    border:none;
+    font-family: inherit;
+    font-size: 64px;
+    color:var(--accent-color2);
+    align-self: flex-end;
+    cursor:pointer;
+    top:0;
+    position: sticky;
+}
+
+.filter-panel .price-filter{
+    display:flex;
+    gap: 18px;
+}
+
+.filter-panel .price-filter input{
+    width:134px;
+    height: 41px;
+    border-style: solid;
+    border-color:var(--main-color);
+    border-radius: 10px;
+    font-family: inherit;
+    font-weight: bold;
+    /* font-size: 32px; */
+    color:var(--not-accent);
+}
+
+.filter-panel input[type="number"]::placeholder {
+    color: var(--not-accent);
+}
+
+.filter-panel input[type="number"] {
+    color: var(--main-color);
+}
+
+.filter-panel input[type="number"]::-webkit-inner-spin-button,
+.filter-panel input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.filter-panel input[type="number"]:focus {
+    outline: none;
+    border-color: var(--main-color);
+    box-shadow: 0 0 0 2px var(--accent-color2);
+}
+
+.filter-panel .checkbox-filters{
+    margin-left: 37px;
+    flex-direction: column;
+    gap:23px;
+    display:flex;
+    font-size: 16px;
+}
+
+.filter-panel input[type="checkbox"] {
+    appearance: none;
+    accent-color: var(--main-color);
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    border: 2px solid var(--main-color);
+    display: inline-grid;
+    place-content: center;
+    cursor: pointer;
+}
+
+.filter-panel input[type="checkbox"]:checked {
+    background: var(--main-color);
+}
+
+.filter-panel input[type="checkbox"]:checked::after {
+    content: "";
+    width: 16px;
+    height: 16px;
+    background: url("../img/system/checked.svg") center / contain no-repeat;
+}
+
+.filter-panel label {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.filter-panel .submit-btn{
+    background-color: var(--main-color);
+    color:var(--accent-color2);
+    font-size:32px;
+    border:none;
+    border-radius: 36px;
+    font-family: inherit;
+    font-weight: bold;
+    margin-top: 82px;
+    align-self: center;
+    width:305px;
+    height: 52.88px;
+    cursor:pointer;
+}
+
+.filter-panel a{
+    color:var(--main-color);
+    font-size: 20px;
+    margin-top:16px;
+    align-self: center;
+    margin-bottom: 50px;
+    cursor:pointer;
+    text-decoration: none;
+}
+
+.not-found {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;ign-self: center;
+}
+
+.not-found img{
+    margin-top:50px;
+}
+
+.not-found h2{
+    color:var(--main-color);
+}
+
